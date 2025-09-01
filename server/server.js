@@ -4,9 +4,13 @@ import dotenv from "dotenv"
 import { GraphQLSchema, GraphQLObjectType, GraphQLString, GraphQLNonNull, GraphQLInt, GraphQLList } from "graphql";
 import ConnectDB from "./db.js";
 import { schema } from "./schema/schema.js";
+import cors from "cors"
+
 const app = express();
 
 dotenv.config();
+
+app.use(cors());
 
 const PORT = process.env.PORT || 5000;
 ConnectDB()
